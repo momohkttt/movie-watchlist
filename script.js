@@ -71,3 +71,4 @@ searchBtn.addEventListener("click", async function (e) {
     mainContent.innerHTML = `<p class="no-result">Unable to find what you're looking for. Please try another search.</p>`;
   }
 });
+

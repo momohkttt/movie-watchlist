@@ -133,7 +133,8 @@ a {
   gap: 1em;
 }
 
-.watchlist-btn {
+.watchlist-btn,
+.remove-btn {
   border: none;
   background: white;
   cursor: pointer;
