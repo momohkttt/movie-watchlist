@@ -74,6 +74,10 @@ a {
   color: #fff;
 }
 
+h2 {
+  font-size: 1.2rem;
+}
+
 a {
   text-decoration: none;
 }
@@ -85,9 +89,52 @@ a {
 }
 
 .main-content {
+  max-height: calc(100vh - 250px);
+  padding: 1.25em 0;
+}
+
+.main-content.empty {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   height: calc(100vh - 200px);
+}
+
+.movie-card {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.5em 0;
+  border-bottom: 1px solid #eee;
+  align-items: center;
+}
+
+.movie-card img {
+  width: 25%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.no-result {
+  color: #606060;
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+.movie-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.movie-detail {
+  display: flex;
+  font-size: 0.85rem;
+  gap: 1em;
+}
+
+.watchlist-btn {
+  border: none;
+  background: white;
+  cursor: pointer;
 }

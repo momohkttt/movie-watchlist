@@ -9,16 +9,19 @@ mainContent.addEventListener("click", function (e) {
       .then((res) => res.json())
       .then((data) => {
         let watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
-        const movie = {
-          Title: data.Title,
-          Year: data.Year,
-          imdbID: data.imdbID,
-        };
-        watchlist.push(movie);
-        localStorage.setItem("watchlist", JSON.stringify(watchlist));
-      });
 
-    console.log("Adding movie:", imdbID);
+        // 檢查係咪已經存在
+        const alreadyAdded = watchlist.some(function (movie) {
+          return movie.imdbID === imdbID;
+        });
+
+        if (!alreadyAdded) {
+          watchlist.push(data); // 儲存完整資料
+          localStorage.setItem("watchlist", JSON.stringify(watchlist));
+          e.target.textContent = "Added";
+          e.target.disabled = true;
+        }
+      });
   }
 });
 
@@ -47,24 +50,24 @@ searchBtn.addEventListener("click", async function (e) {
       .map(function (movie) {
         return `<div class="movie-card">
     <img src="${movie.Poster}" alt="${movie.Title}">
-    <div>
+    <div class="movie-info">
       <div>
-        <p>${movie.Title}</p>
+        <h2 class="movie-title">${movie.Title}</h2>
         <p>⭐ ${movie.imdbRating}</p>
-        <button class="watchlist-btn" data-imdbid="${movie.imdbID}">Add to Watchlist</button>
       </div>
-      <div>
+      <div class="movie-detail">
         <p>${movie.Runtime}</p>
         <p>${movie.Genre}</p>
+        <button class="watchlist-btn" data-imdbid="${movie.imdbID}">➕ Watchlist</button>
       </div>
       <p>${movie.Plot}</p>
     </div>
   </div>`;
       })
       .join("");
-
+    mainContent.classList.remove("empty");
     mainContent.innerHTML = movieHTML;
   } else {
-    mainContent.innerHTML = "<p>No results found</p>";
+    mainContent.innerHTML = `<p class="no-result">Unable to find what you're looking for. Please try another search.</p>`;
   }
 });
