@@ -18,7 +18,7 @@ mainContent.addEventListener("click", function (e) {
         if (!alreadyAdded) {
           watchlist.push(data); // 儲存完整資料
           localStorage.setItem("watchlist", JSON.stringify(watchlist));
-          e.target.textContent = "Added";
+          e.target.textContent = "✓ Added";
           e.target.disabled = true;
         }
       });
@@ -46,8 +46,13 @@ searchBtn.addEventListener("click", async function (e) {
     const movies = await Promise.all(moviePromises);
     console.log(movies);
 
+    const watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
+
     const movieHTML = movies
       .map(function (movie) {
+        const alreadyAdded = watchlist.some(function (savedMovie) {
+          return savedMovie.imdbID === movie.imdbID;
+        });
         return `<div class="movie-card">
     <img src="${movie.Poster}" alt="${movie.Title}">
     <div class="movie-info">
@@ -58,7 +63,13 @@ searchBtn.addEventListener("click", async function (e) {
       <div class="movie-detail">
         <p>${movie.Runtime}</p>
         <p>${movie.Genre}</p>
-        <button class="watchlist-btn" data-imdbid="${movie.imdbID}">➕ Watchlist</button>
+        <button
+  class="watchlist-btn"
+  data-imdbid="${movie.imdbID}"
+  ${alreadyAdded ? "disabled" : ""}
+>
+  ${alreadyAdded ? "✓ Added" : "➕ Watchlist"}
+</button>
       </div>
       <p>${movie.Plot}</p>
     </div>
@@ -71,4 +82,3 @@ searchBtn.addEventListener("click", async function (e) {
     mainContent.innerHTML = `<p class="no-result">Unable to find what you're looking for. Please try another search.</p>`;
   }
 });
-
