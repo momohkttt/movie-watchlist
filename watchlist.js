@@ -6,6 +6,7 @@ function renderWatchlist() {
     watchlistContent.innerHTML = `<p class="start-title">Your watchlist is looking a little empty...</p><br>
   <a class="watchlist-add-movie" href="index.html">➕ Let's add some movies</a>`;
   } else {
+    watchlistContent.classList.remove("empty");
     const movieHTML = watchlist
       .map(function (movie) {
         return `<div class="movie-card">
