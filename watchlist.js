@@ -3,8 +3,8 @@ const watchlistContent = document.getElementById("watchlist-content");
 function renderWatchlist() {
   const watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
   if (watchlist.length === 0) {
-    watchlistContent.innerHTML = `<p class="start-title">Your watchlist is looking a little empty...</p>
-  <a href="index.html">Let's add some movies</a>`;
+    watchlistContent.innerHTML = `<p class="start-title">Your watchlist is looking a little empty...</p><br>
+  <a class="watchlist-add-movie" href="index.html">➕ Let's add some movies</a>`;
   } else {
     const movieHTML = watchlist
       .map(function (movie) {
@@ -41,5 +41,8 @@ watchlistContent.addEventListener("click", function (e) {
     renderWatchlist();
   }
 });
+
+
+
 
 renderWatchlist();

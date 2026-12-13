@@ -85,7 +85,7 @@ a {
 .start-title {
   font-size: 1.125rem;
   font-weight: bold;
-  color: #dfdddd;
+  color: #606060;
 }
 
 .main-content {
@@ -138,4 +138,8 @@ a {
   border: none;
   background: white;
   cursor: pointer;
+}
+
+.watchlist-add-movie {
+  color: #606060;
 }
