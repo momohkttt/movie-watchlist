@@ -4,7 +4,7 @@ function renderWatchlist() {
   const watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
   if (watchlist.length === 0) {
     watchlistContent.classList.add("empty");
-    watchlistContent.innerHTML = `<p class="start-title">Your watchlist is looking a little empty...</p><br>
+    watchlistContent.innerHTML = `<p class="start-title">Your watchlist is looking a little empty...</p>
   <a class="watchlist-add-movie" href="index.html">➕ Let's add some movies</a>`;
   } else {
     watchlistContent.classList.remove("empty");
