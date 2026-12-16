@@ -61,6 +61,11 @@ function renderMovies(moviesToRender) {
   mainContent.innerHTML = movieHTML;
 }
 
+function renderNoResults() {
+  mainContent.innerHTML = `<p class="no-result">Unable to find what you're looking for. Please try another search.</p>`;
+  mainContent.classList.add("empty");
+}
+
 searchBtn.addEventListener("click", async function (e) {
   const query = searchInput.value.trim();
   const searchRes = await fetch(
@@ -91,7 +96,14 @@ searchBtn.addEventListener("click", async function (e) {
     );
     renderMovies(movies);
   } else {
-    mainContent.innerHTML = `<p class="no-result">Unable to find what you're looking for. Please try another search.</p>`;
+    sessionStorage.setItem(
+      "movieSearchState",
+      JSON.stringify({
+        query: query,
+        movies: [],
+      }),
+    );
+    renderNoResults();
   }
 });
 
@@ -99,5 +111,10 @@ const savedSearch = JSON.parse(sessionStorage.getItem("movieSearchState"));
 
 if (savedSearch) {
   searchInput.value = savedSearch.query;
-  renderMovies(savedSearch.movies);
+
+  if (savedSearch.movies.length > 0) {
+    renderMovies(savedSearch.movies);
+  } else {
+    renderNoResults();
+  }
 }
