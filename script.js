@@ -62,8 +62,9 @@ function renderMovies(moviesToRender) {
 }
 
 searchBtn.addEventListener("click", async function (e) {
+  const query = searchInput.value.trim();
   const searchRes = await fetch(
-    `https://www.omdbapi.com/?apikey=203807bd&s=${searchInput.value.trim()}`,
+    `https://www.omdbapi.com/?apikey=203807bd&s=${query}`,
   );
   const searchData = await searchRes.json();
 
@@ -81,8 +82,22 @@ searchBtn.addEventListener("click", async function (e) {
     // movies 儲存咗每部電影嘅詳細資訊
     const movies = await Promise.all(moviePromises);
     console.log(movies);
+    sessionStorage.setItem(
+      "movieSearchState",
+      JSON.stringify({
+        query: query,
+        movies: movies,
+      }),
+    );
     renderMovies(movies);
   } else {
     mainContent.innerHTML = `<p class="no-result">Unable to find what you're looking for. Please try another search.</p>`;
   }
 });
+
+const savedSearch = JSON.parse(sessionStorage.getItem("movieSearchState"));
+
+if (savedSearch) {
+  searchInput.value = savedSearch.query;
+  renderMovies(savedSearch.movies);
+}
