@@ -25,35 +25,16 @@ mainContent.addEventListener("click", function (e) {
   }
 });
 
-searchBtn.addEventListener("click", async function (e) {
-  const searchRes = await fetch(
-    `https://www.omdbapi.com/?apikey=203807bd&s=${searchInput.value.trim()}`,
-  );
-  const searchData = await searchRes.json();
+function renderMovies(moviesToRender) {
+  // read watchlist
+  const watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
 
-  if (searchData.Search) {
-    const promises = searchData.Search.map(function (movie) {
-      return fetch(
-        `https://www.omdbapi.com/?apikey=203807bd&i=${movie.imdbID}`,
-      );
-    });
-
-    const responses = await Promise.all(promises);
-    const moviePromises = responses.map(function (res) {
-      return res.json();
-    });
-    // movies 儲存咗每部電影嘅詳細資訊
-    const movies = await Promise.all(moviePromises);
-    console.log(movies);
-
-    const watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
-
-    const movieHTML = movies
-      .map(function (movie) {
-        const alreadyAdded = watchlist.some(function (savedMovie) {
-          return savedMovie.imdbID === movie.imdbID;
-        });
-        return `<div class="movie-card">
+  const movieHTML = moviesToRender
+    .map(function (movie) {
+      const alreadyAdded = watchlist.some(function (savedMovie) {
+        return savedMovie.imdbID === movie.imdbID;
+      });
+      return `<div class="movie-card">
     <img src="${movie.Poster}" alt="${movie.Title}">
     <div class="movie-info">
       <div>
@@ -74,10 +55,33 @@ searchBtn.addEventListener("click", async function (e) {
       <p>${movie.Plot}</p>
     </div>
   </div>`;
-      })
-      .join("");
-    mainContent.classList.remove("empty");
-    mainContent.innerHTML = movieHTML;
+    })
+    .join("");
+  mainContent.classList.remove("empty");
+  mainContent.innerHTML = movieHTML;
+}
+
+searchBtn.addEventListener("click", async function (e) {
+  const searchRes = await fetch(
+    `https://www.omdbapi.com/?apikey=203807bd&s=${searchInput.value.trim()}`,
+  );
+  const searchData = await searchRes.json();
+
+  if (searchData.Search) {
+    const promises = searchData.Search.map(function (movie) {
+      return fetch(
+        `https://www.omdbapi.com/?apikey=203807bd&i=${movie.imdbID}`,
+      );
+    });
+
+    const responses = await Promise.all(promises);
+    const moviePromises = responses.map(function (res) {
+      return res.json();
+    });
+    // movies 儲存咗每部電影嘅詳細資訊
+    const movies = await Promise.all(moviePromises);
+    console.log(movies);
+    renderMovies(movies);
   } else {
     mainContent.innerHTML = `<p class="no-result">Unable to find what you're looking for. Please try another search.</p>`;
   }
